@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>생각탐험 | 방과후 교육 플랫폼</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #285CE2;
+      --primary-glow: rgba(40, 92, 226, 0.35);
+      --bg-dark: #07090F;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --text-main: #F8FAFC;
+      --text-sub: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 16px 24px;
+      background: rgba(7, 9, 15, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .btn-nav {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-nav:hover {
+      background: #1d4ed8;
+    }
+
+    /* 공통 섹션 */
+    section {
+      padding: 110px 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* 1. 히어로 섹션 */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 120px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(40, 92, 226, 0.15);
+      border: 1px solid rgba(40, 92, 226, 0.4);
+      color: #93B4FF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--text-sub);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 580px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(40, 92, 226, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #1d4ed8;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: #fff;
+      border: 1px solid var(--border-glass);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* 2. 핵심 가치 카드 (사람 / 환경 / 교육) */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+    }
+
+    .card-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .glass-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .glass-card p {
+      color: var(--text-sub);
+      font-size: 0.96rem;
+    }
+
+    /* 3. 운영 성과 배너 */
+    .stats-band {
+      background: #fff;
+      color: #0F172A;
+      border-radius: 24px;
+      padding: 48px 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .stat-item span {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* 4. 방과후 강사 등록 / 프로그램 신청 */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(40, 92, 226, 0.22), rgba(7, 9, 15, 0.9));
+      border: 1px solid rgba(40, 92, 226, 0.45);
+      border-radius: 24px;
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: #CBD5E1;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    /* 푸터 */
+    footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      nav a:not(.btn-nav) {
+        display: none;
+      }
+      section {
+        padding: 80px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="logo">
+        <span class="logo-dot"></span>
+        생각탐험 방과후
+      </a>
+      <nav>
+        <a href="#values">핵심 가치</a>
+        <a href="#programs">프로그램</a>
+        <a href="#apply" class="btn-nav">강사 등록</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1번 섹션: 히어로 -->
+  <section id="top" class="hero">
+    <div class="badge">2027 방과후·돌봄 교육 프로그램</div>
+    <h1>놀이가 배움이 되는<br /><span>생각탐험</span> 방과후 교육</h1>
+    <p>아이들이 스스로 질문하고 해결하는 보드게임·체험형 방과후 수업을 학교와 지역 기관에 연결합니다.</p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn-primary">프로그램 보기</a>
+      <a href="#apply" class="btn-outline">강사 등록 안내</a>
+    </div>
+  </section>
+
+  <!-- 2번 섹션: 핵심 가치 (사람 / 환경 / 교육) -->
+  <section id="values">
+    <span class="section-label">Core Values</span>
+    <h2 class="section-title">우리가 지키는 세 가지 기준</h2>
+    <p class="section-desc">사람을 존중하고, 환경을 생각하며, 아이들의 눈높이에 맞는 살아있는 교육을 만듭니다.</p>
+
+    <div class="grid-3">
+      <div class="glass-card">
+        <div class="card-num">01 / PEOPLE</div>
+        <h3>사람</h3>
+        <p>경쟁보다 협력을 배우는 수업으로, 아이들과 강사, 지역사회가 함께 성장하는 교육 공동체를 만듭니다.</p>
+      </div>
+      <div class="glass-card">
+        <div class="card-num">02 / ENVIRONMENT</div>
+        <h3>환경</h3>
+        <p>일상 속 자원순환과 생태 감수성을 놀이와 활동으로 자연스럽게 익히는 체험형 커리큘럼을 운영합니다.</p>
+      </div>
+      <div class="glass-card">
+        <div class="card-num">03 / EDUCATION</div>
+        <h3>교육</h3>
+        <p>보드게임과 스토리텔링을 결합해 사고력·의사소통·문제해결력을 키우는 맞춤형 방과후 수업을 제공합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3번 섹션: 운영 성과 -->
+  <section id="programs">
+    <div class="stats-band">
+      <div class="stat-item">
+        <strong>256+</strong>
+        <span>방과후·체험 교육 운영</span>
+      </div>
+      <div class="stat-item">
+        <strong>300+</strong>
+        <span>보유 교육용 보드게임</span>
+      </div>
+      <div class="stat-item">
+        <strong>100시간+</strong>
+        <span>지역 사회공헌 활동</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4번 섹션: 강사 등록 및 문의 -->
+  <section id="apply">
+    <div class="cta-box">
+      <span class="section-label">Join Us</span>
+      <h2>함께할 방과후 강사님을 기다립니다</h2>
+      <p>활동 신청서 작성 후 아래 버튼으로 등록을 진행해 주세요. 확인 후 담당자가 순차적으로 연락드립니다.</p>
+      <div class="hero-actions">
+        <a href="https://example.com" target="_blank" class="btn-primary">강사 등록하기</a>
+        <a href="https://example.com" target="_blank" class="btn-outline">양식 다운로드</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 생각탐험 방과후 교육. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
